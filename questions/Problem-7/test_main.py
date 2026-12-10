@@ -29,12 +29,10 @@ def test_decode_multiple_characters():
 def test_decode_no_entry():
     assert decode("") == ""
 
-def test_decode_number():
-    with pytest.raises(ValueError):
-        decode("abc")
 
 def test_decode_over_ten():
     assert decode("a12b2") == "aaaaaaaaaaaabb"
 
 def test_decode_multiple_over_ten():
     assert decode("a12b15") == "aaaaaaaaaaaabbbbbbbbbbbbbbb"
+

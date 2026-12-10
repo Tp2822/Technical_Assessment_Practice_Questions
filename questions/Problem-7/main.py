@@ -3,13 +3,13 @@ def encode(text: str) -> str:
     as the character followed by its count."""
     if text == "":
         return ""
-
-    result = ""
+    if not text.isalpha():
+        raise ValueError("Text must only contain letters!")
+    
     no_repeats_list = []
+    result = ""
 
     for char in text:
-        if char.isdigit():
-            raise ValueError("No digits allowed!")
         if char not in no_repeats_list:
             no_repeats_list.append(char)
             occurrences = text.count(char)
@@ -18,22 +18,29 @@ def encode(text: str) -> str:
     return result
 
 
-def decode(code: str) -> str:
-    """Reverse run-length encoding, including multi-digit counts."""
-    if code == "":
-        return ""
-
+def decode(text: str) -> str:
+    """Decode a run-length encoded string."""
     result = ""
     i = 0
-    while i < len(code):
-        char = code[i]
+
+    while i < len(text):
+        char = text[i]
         i += 1
 
         digits = ""
-        while i < len(code) and code[i].isdigit():
-            digits += code[i]
+        while i < len(text) and text[i].isdigit():
+            digits += text[i]
             i += 1
 
         result += char * int(digits)
 
     return result
+
+
+
+
+if __name__ == "__main__":
+    print(encode("a"*12))
+    print(decode("a3b1c2d4"))
+    print(decode("a12b2"))
+    

@@ -1,6 +1,6 @@
 import pytest
 
-from main import encode, decode
+from main import encode, decode, encode_rotating
 
 def test_encode_forward():
     assert encode("abc", 1) == "bcd"
